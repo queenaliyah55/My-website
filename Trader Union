@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradersUnion247 - Your Gateway to Global Markets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #007BFF; /* A vibrant blue for calls to action */
+            --secondary-color: #1A1A2E; /* A deep navy blue for backgrounds */
+            --background-color: #0F0F1A; /* Even darker background for contrast */
+            --text-color: #EAEAEA; /* Light grey for readability */
+            --text-secondary: #a0a0b0;
+            --green: #28a745; /* For positive price changes */
+            --red: #dc3545;   /* For negative price changes */
+            --border-color: #33334F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--secondary-color);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.9)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070') no-repeat center center/cover;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Market Overview Section */
+        .market-overview {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .market-table th, .market-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .market-table th {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .market-table td {
+            font-weight: 400;
+        }
+
+        .asset-name {
+            display: flex;
+            align-items: center;
+        }
+
+        .asset-name img {
+            width: 32px;
+            height: 32px;
+            margin-right: 10px;
+        }
+
+        .asset-name span {
+            font-weight: 600;
+        }
+
+        .positive {
+            color: var(--green);
+        }
+
+        .negative {
+            color: var(--red);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: var(--secondary-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--background-color);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card h3 {
+            margin: 1rem 0;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Hide nav for simple example; a JS toggle is better for real sites */
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">TradersUnion247</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Markets</a></li>
+                    <li><a href="#">Platform</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Trade Smarter, Not Harder.</h1>
+                <p>Join thousands of traders on a secure, fast, and intuitive platform. Access global markets 24/7.</p>
+                <a href="#" class="btn btn-primary">Open a Live Account</a>
+            </div>
+        </section>
+
+        <section class="market-overview">
+            <div class="container">
+                <h2 class="section-title">Live Market Snapshot</h2>
+                <table class="market-table">
+                    <thead>
+                        <tr>
+                            <th>Asset</th>
+                            <th>Last Price</th>
+                            <th>24h Change</th>
+                            <th>Market Cap</th>
+                        </tr>
+                    </thead>
+                    <tbody id="market-data">
+                        <tr data-asset="BTC">
+                            <td class="asset-name">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Bitcoin Icon">
+                                <span>Bitcoin</span>
+                            </td>
+                            <td class="price">$71,450.20</td>
+                            <td class="change positive">+2.55%</td>
+                            <td>$1.4T</td>
+                        </tr>
+                        <tr data-asset="ETH">
+                            <td class="asset-name">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg" alt="Ethereum Icon">
+                                <span>Ethereum</span>
+                            </td>
+                            <td class="price">$3,810.75</td>
+                            <td class="change negative">-0.85%</td>
+                            <td>$458B</td>
+                        </tr>
+                        <tr data-asset="GOLD">
+                            <td class="asset-name">
+                               <img src="https://img.icons8.com/color/48/gold-bars.png" alt="gold-bars"/>
+                                <span>Gold (XAU/USD)</span>
+                            </td>
+                            <td class="price">$2,350.10</td>
+                            <td class="change positive">+0.42%</td>
+                            <td>$15.8T</td>
+                        </tr>
+                        <tr data-asset="SP500">
+                             <td class="asset-name">
+                                <img src="https://img.icons8.com/fluency/48/market-square.png" alt="market-square"/>
+                                <span>S&P 500</span>
+                            </td>
+                            <td class="price">$5,433.74</td>
+                            <td class="change positive">+1.12%</td>
+                            <td>$45.5T</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Why Trade With Us?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Secure & Regulated</h3>
+                        <p>Your funds are protected with industry-leading security protocols and compliance standards.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Low Spreads & Fees</h3>
+                        <p>Maximize your profits with our competitive pricing and transparent fee structure.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Advanced Trading Tools</h3>
+                        <p>Utilize powerful charting tools, technical indicators, and analytics to inform your strategy.</p>
+                    </div>
+                     <div class="feature-card">
+                        <h3>24/7 Customer Support</h3>
+                        <p>Our dedicated support team is available around the clock to assist you with any inquiries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TradersUnion247. All Rights Reserved.</p>
+            <p>Trading involves substantial risk and may not be suitable for all investors.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const marketDataTable = document.getElementById('market-data');
+            const assets = marketDataTable.querySelectorAll('tr');
+
+            // Function to simulate a price update
+            function updatePrice() {
+                // Select a random asset to update
+                const randomAsset = assets[Math.floor(Math.random() * assets.length)];
+
+                const priceCell = randomAsset.querySelector('.price');
+                const changeCell = randomAsset.querySelector('.change');
+
+                let currentPrice = parseFloat(priceCell.textContent.replace(/[$,]/g, ''));
+                
+                // Simulate a small price fluctuation
+                const fluctuation = (Math.random() - 0.5) * 0.02; // Change between -1% and +1%
+                const newPrice = currentPrice * (1 + fluctuation);
+                
+                // Simulate a new 24h change percentage
+                const newChange = (Math.random() * 4 - 2); // Random change between -2% and +2%
+
+                // Update the text content
+                priceCell.textContent = '$' + newPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                changeCell.textContent = (newChange >= 0 ? '+' : '') + newChange.toFixed(2) + '%';
+                
+                // Update the color based on positive or negative change
+                changeCell.className = 'change ' + (newChange >= 0 ? 'positive' : 'negative');
+                
+                // Add a brief visual flash to highlight the update
+                randomAsset.style.backgroundColor = '#2a2a4a';
+                setTimeout(() => {
+                    randomAsset.style.backgroundColor = '';
+                }, 500);
+            }
+
+            // Set an interval to update prices every 2 seconds (2000 milliseconds)
+            setInterval(updatePrice, 2000);
+        });
+    </script>
+
+</body>
+</html>
